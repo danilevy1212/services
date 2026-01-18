@@ -8,7 +8,7 @@ services:
       - TZ=America/New_York
       - WEBUI_PORT=8080
     volumes:
-      - /root/qbittorent_config:/config
+      - /media/ext1/qbittorent_config:/config
       - /media/ext1/downloads:/downloads
     ports:
       - 8080:8080
