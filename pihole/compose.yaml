@@ -15,7 +15,28 @@ services:
       WEBPASSWORD: ${PIHOLE_WEBPASSWORD:?Missing web password}
       FTLCONF_dns_upstreams: 1.1.1.1;1.0.0.1
       FTLCONF_dns_listeningMode: ALL
+      FTLCONF_misc_dnsmasq_lines: |-
+        address=/dlevym.me/10.0.0.202
+        local=/dlevym.me/
     volumes:
       - ./../../etc-pihole:/etc/pihole
       - ./../../etc-dnsmasq.d:/etc/dnsmasq.d
     restart: unless-stopped
+
+  # Temporary DoH endpoint until Pi-hole 7.0 provides native dns.doh.
+  doh-server:
+    image: satishweb/doh-server:latest
+    container_name: doh-server
+    labels:
+      com.centurylinklabs.watchtower.enable: "true"
+    restart: unless-stopped
+    ports:
+      - 127.0.0.1:8053:8053/tcp
+    environment:
+      UPSTREAM_DNS_SERVER: "udp:pihole:53"
+      DOH_HTTP_PREFIX: "/dns-query"
+      DOH_SERVER_LISTEN: ":8053"
+      DOH_SERVER_TIMEOUT: "10"
+      DOH_SERVER_TRIES: "3"
+    depends_on:
+      - pihole

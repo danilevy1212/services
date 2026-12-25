@@ -13,3 +13,14 @@ rss.dlevym.me {
 ai.dlevym.me {
     reverse_proxy localhost:3001
 }
+
+# Temporary DoH route until Pi-hole 7.0 provides native dns.doh.
+doh.dlevym.me {
+    @lan {
+        remote_ip 10.0.0.0/24 172.16.0.0/12 192.168.0.0/16
+    }
+    handle @lan {
+        reverse_proxy 127.0.0.1:8053
+    }
+    respond 403
+}

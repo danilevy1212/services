@@ -23,4 +23,6 @@ Update `README.md` and this file when a change affects the services, setup, or b
 ## Service-specific notes
 
 - `pihole/compose.yaml` runs `pihole -g` before Watchtower installs an image update; keep that pre-update hook.
+- `pihole/compose.yaml` sets `FTLCONF_misc_dnsmasq_lines` so Pi-hole resolves `*.dlevym.me` to `10.0.0.202`. Changing this requires recreating Pi-hole with `docker compose up -d` in `pihole/`.
+- `pihole/compose.yaml` includes a temporary `doh-server` sidecar and `caddy/Caddyfile` exposes it through LAN-only `doh.dlevym.me`. Remove both after Pi-hole 7.0 ships native `dns.doh`.
 - `dondominio/script/dondomcli.sh` is vendored and locally patched for `wget` argument parsing. Keep the local copy; do not download it at build time.
