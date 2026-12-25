@@ -2,6 +2,8 @@ services:
   qbittorrent:
     image: lscr.io/linuxserver/qbittorrent:latest
     container_name: qbittorrent
+    labels:
+      com.centurylinklabs.watchtower.enable: "true"
     environment:
       - PUID=1000
       - PGID=1000

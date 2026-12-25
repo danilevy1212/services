@@ -2,6 +2,8 @@ services:
   caddy:
     image: arm64v8/caddy:latest
     container_name: caddy
+    labels:
+      com.centurylinklabs.watchtower.enable: "true"
     restart: unless-stopped
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile

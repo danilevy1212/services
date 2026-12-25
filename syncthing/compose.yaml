@@ -2,6 +2,8 @@ services:
   syncthing:
     image: lscr.io/linuxserver/syncthing:latest
     container_name: raspi_syncthing
+    labels:
+      com.centurylinklabs.watchtower.enable: "true"
     hostname: raspi_syncthing
     environment:
       - PUID=1000

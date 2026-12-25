@@ -2,6 +2,8 @@ services:
   pyload-ng:
     image: lscr.io/linuxserver/pyload-ng:latest
     container_name: pyload-ng
+    labels:
+      com.centurylinklabs.watchtower.enable: "true"
     environment:
       - PUID=1000
       - PGID=1000

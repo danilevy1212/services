@@ -12,13 +12,17 @@ A collection docker compose files constituting the services I currently self-hos
 - **[pyload](https://pyload.net/)** - Free (as in freedom) direct link download manager.
 - **[MCP Gateway](mcp-gateway/)** - Docker MCP gateway for managing multiple MCP servers.
 - **[SearXNG](searnxg/)** - Privacy-respecting, hackable metasearch engine.
+- **[Watchtower](watchtower/)** - Automatic container image updates.
 
-## Upgrade
+## Watchtower
 
-To upgrade and rebuild all the images, run:
+Watchtower checks the labeled containers every day at 04:00 America/New_York and restarts any whose image changed. Services opt in with the `com.centurylinklabs.watchtower.enable=true` label.
+
+Start it once with:
 
 ```bash
-./upgrade.sh
+cd watchtower
+docker compose up -d
 ```
 
-This script will run the `upgrade.sh` on each service folder, which is responsible for upgrading each container image.
+It only applies image updates. Changes to a service's `compose.yaml` still need `docker compose up -d` in that service's directory.

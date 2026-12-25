@@ -9,3 +9,7 @@ torrent.dlevym.me {
 rss.dlevym.me {
     reverse_proxy localhost:8112
 }
+
+ai.dlevym.me {
+    reverse_proxy localhost:3001
+}

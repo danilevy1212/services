@@ -2,6 +2,8 @@ services:
   jellyfin:
     image: linuxserver/jellyfin:latest
     container_name: jellyfin
+    labels:
+      com.centurylinklabs.watchtower.enable: "true"
     mem_limit: 1024M
     mem_reservation: 128M
     environment:

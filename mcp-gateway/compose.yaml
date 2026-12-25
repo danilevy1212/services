@@ -1,6 +1,8 @@
 services:
   gateway:
     image: docker/mcp-gateway
+    labels:
+      com.centurylinklabs.watchtower.enable: "true"
     ports:
       - "3000:8080"
     command:
